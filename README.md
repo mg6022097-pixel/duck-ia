@@ -12,7 +12,7 @@ App Android para chatear con una IA **local** (Ollama). Incluye:
 1. Sube este contenido a la rama `main`.
 2. En GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/docs`**.
 3. Ve a **Actions → Compilar APK → Run workflow** (también corre solo con cada push a `main`).
-4. Cuando termine (unos minutos), el sitio estará en <https://mg6022097-pixel.github.io/duck-IA/> y el botón descargará `duck-ia.apk`.
+4. Cuando termine (unos minutos), el sitio estará en <https://mg6022097-pixel.github.io/duck-ia/> y el botón descargará `duck-ia.apk`.
 
 ## Cómo se usa
 
