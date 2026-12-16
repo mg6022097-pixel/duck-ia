@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- cuerpo -->
+    <path
+        android:fillColor="#FFC83D"
+        android:pathData="M30,62a19,13 0,1 0,38 0a19,13 0,1 0,-38 0z" />
+    <!-- cabeza -->
+    <path
+        android:fillColor="#FFC83D"
+        android:pathData="M48,44a12,12 0,1 0,24 0a12,12 0,1 0,-24 0z" />
+    <!-- pico -->
+    <path
+        android:fillColor="#FF8A2B"
+        android:pathData="M71,41L83,45L71,50Z" />
+    <!-- ojo -->
+    <path
+        android:fillColor="#14213D"
+        android:pathData="M62,40a2,2 0,1 0,4 0a2,2 0,1 0,-4 0z" />
+</vector>

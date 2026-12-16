@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.duckia.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.duckia.app'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Llave fija para que las actualizaciones del APK se instalen sobre la versión anterior.
+    signingConfigs {
+        debug {
+            storeFile file('../duck-ia.keystore')
+            storePassword 'duckia123'
+            keyAlias 'duckia'
+            keyPassword 'duckia123'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // La interfaz del chat vive en docs/app y se empaqueta dentro del APK.
+    sourceSets {
+        main {
+            assets.srcDirs = ['../../docs/app']
+        }
+    }
+}

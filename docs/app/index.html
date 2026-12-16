@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Duck IA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand"><span class="logo">🦆</span><span>Duck IA</span></div>
+    <select id="model" title="Modelo" aria-label="Modelo"></select>
+    <button id="btn-new" class="icon" title="Nuevo chat" aria-label="Nuevo chat">＋</button>
+    <button id="btn-settings" class="icon" title="Ajustes" aria-label="Ajustes">⚙</button>
+  </header>
+
+  <div id="status" class="status" hidden></div>
+
+  <main id="messages" aria-live="polite"></main>
+
+  <form id="composer" autocomplete="off">
+    <textarea id="input" rows="1" placeholder="Escribe un mensaje…" aria-label="Mensaje"></textarea>
+    <button id="btn-send" type="submit" aria-label="Enviar">➤</button>
+    <button id="btn-stop" type="button" aria-label="Detener" hidden>■</button>
+  </form>
+</div>
+
+<dialog id="dlg-settings">
+  <form method="dialog" class="dlg">
+    <h2>Ajustes</h2>
+    <label>Servidor de la IA (Ollama)
+      <input id="set-server" type="url" inputmode="url" placeholder="http://localhost:11434" spellcheck="false">
+    </label>
+    <label>Instrucciones del sistema (opcional)
+      <textarea id="set-system" rows="3" placeholder="Eres un asistente amable. Responde en español."></textarea>
+    </label>
+    <div id="test-result" class="hint"></div>
+    <div class="row">
+      <button type="button" id="btn-test">Probar conexión</button>
+      <button type="button" id="btn-guide">Cómo conectar</button>
+      <button value="ok" class="primary">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-guide">
+  <form method="dialog" class="dlg">
+    <h2>Cómo conectar tu IA local</h2>
+    <p>Duck IA habla con <strong>Ollama</strong>, que corre la IA en tu propio equipo. Nada sale a internet.</p>
+    <h3>Opción A · En este mismo teléfono</h3>
+    <ol>
+      <li>Instala <strong>Termux</strong> (desde F-Droid).</li>
+      <li>En Termux: <code>pkg install ollama</code></li>
+      <li>Inícialo: <code>ollama serve &amp;</code></li>
+      <li>Descarga un modelo pequeño: <code>ollama pull llama3.2:1b</code></li>
+      <li>En Ajustes deja el servidor en <code>http://localhost:11434</code></li>
+    </ol>
+    <h3>Opción B · En tu computador (misma red Wi-Fi)</h3>
+    <ol>
+      <li>Instala Ollama desde ollama.com y descarga un modelo: <code>ollama pull llama3.2:3b</code></li>
+      <li>Ábrelo para la red: <code>OLLAMA_HOST=0.0.0.0 ollama serve</code></li>
+      <li>En Ajustes pon <code>http://IP-DE-TU-PC:11434</code></li>
+    </ol>
+    <p class="hint">Si usas este chat en el navegador (no en el APK), inicia Ollama con <code>OLLAMA_ORIGINS=*</code>.</p>
+    <div class="row"><button value="ok" class="primary">Entendido</button></div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
